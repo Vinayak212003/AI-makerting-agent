@@ -5,9 +5,9 @@ from app.graph.state import AgentState
 
 
 def route_entry(state: AgentState) -> str:
-    """Regenerate/refine skip the interview and go straight to generation."""
+    """Regenerate/refine/generate skip the interview and go straight to generation."""
     action = state.get("action", "message")
-    if action in {"regenerate", "refine"}:
+    if action in {"regenerate", "refine", "generate"}:
         return "generate"
     return "converse"
 
